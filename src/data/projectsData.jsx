@@ -1,10 +1,9 @@
 import React from 'react';
 
-// Local Image Imports
-import clifImg from '../img/project/clif.png';
-import eimImg from '../img/project/eim.png';
-import hotelTheGalaxyImg from '../img/project/hotelthegalaxy.png';
-import cinfyImg from '../img/project/cinfy.png';
+import clifImg from '../img/project/clif.webp';
+import eimImg from '../img/project/eim.webp';
+import hotelTheGalaxyImg from '../img/project/hotelthegalaxy.webp';
+import cinfyImg from '../img/project/cinfy.webp';
 
 export const projectsData = [
   {

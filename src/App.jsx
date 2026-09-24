@@ -15,6 +15,7 @@ import Products from './pages/Products';
 import ProductDetail from './pages/ProductDetail';
 import Terms from './pages/Terms';
 import PrivacyPolicy from './pages/PrivacyPolicy';
+import NotFound from './pages/NotFound';
 
 // ScrollToTop Component to always scroll to top when changing routes
 const ScrollToTop = () => {
@@ -31,7 +32,7 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="min-h-screen bg-white dark:bg-[#050505] text-gray-900 dark:text-gray-100 font-sans selection:bg-orange-500/30 dark:selection:bg-orange-500/30 flex flex-col transition-colors duration-500">
+      <div className="min-h-screen bg-white dark:bg-[#070B12] text-slate-900 dark:text-slate-100 font-sans selection:bg-emerald-500/25 selection:text-emerald-950 dark:selection:text-emerald-200 flex flex-col transition-colors duration-300">
         <Header />
         
         <div className="flex-grow">
@@ -48,13 +49,16 @@ function App() {
             <Route path="/work" element={<Work />} />
             <Route path="/work/:id" element={<ProjectDetail />} />
 
+            {/* Products Routes */}
             <Route path="/products" element={<Products />} />
             <Route path="/products/:id" element={<ProductDetail />} />
 
             {/* Legal Routes */}
             <Route path="/terms" element={<Terms />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
-            
+
+            {/* Catch-all 404 Route */}
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
 

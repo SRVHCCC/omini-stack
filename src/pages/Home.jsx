@@ -1,204 +1,497 @@
-import React, { useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Code2, Bot, Layers, Smartphone, Sparkles, Zap, ChevronRight, Activity } from 'lucide-react';
+import {
+  ArrowRight, Play, Code2, Bot, Layers, Smartphone, Sparkles,
+  Rocket, Users, Calendar, Star, CheckCircle2, ChevronRight,
+  TrendingUp, Shield, Cpu, ExternalLink, Zap
+} from 'lucide-react';
+import SEO from '../components/SEO';
+import { projectsData } from '../data/projectsData';
 
 const Home = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  const [videoModalOpen, setVideoModalOpen] = useState(false);
+
+  // Trust Bar Metrics matching reference
+  const metrics = [
+    {
+      icon: <Rocket className="w-5 h-5 text-[#009B72] dark:text-[#10B981]" />,
+      value: '50+',
+      label: 'Projects Delivered',
+    },
+    {
+      icon: <Users className="w-5 h-5 text-[#009B72] dark:text-[#10B981]" />,
+      value: '30+',
+      label: 'Happy Clients',
+    },
+    {
+      icon: <Calendar className="w-5 h-5 text-[#009B72] dark:text-[#10B981]" />,
+      value: '4+',
+      label: 'Years Experience',
+    },
+    {
+      icon: <Star className="w-5 h-5 text-[#009B72] dark:text-[#10B981]" />,
+      value: '100%',
+      label: 'Client Satisfaction',
+    },
+  ];
+
+  // Core Services
+  const coreServices = [
+    {
+      id: 'website-development',
+      title: 'Web Applications',
+      tagline: 'Modern, Scalable & High-Performing',
+      icon: <Layers className="w-6 h-6 text-[#009B72]" />,
+      description: 'Full-stack enterprise web platforms, custom dashboards, and high-conversion SaaS applications engineered with modern react stacks and resilient backends.',
+      points: ['Full-Stack SaaS Architecture', 'High-Speed React/Next.js Frontends', 'API-First Scalable Databases'],
+    },
+    {
+      id: 'whatsapp-automation',
+      title: 'AI Automation',
+      tagline: 'Turn Ideas into Intelligent Solutions',
+      icon: <Cpu className="w-6 h-6 text-[#009B72]" />,
+      description: 'Intelligent AI agents, automated customer workflows, and Meta Graph API integrations (WhatsApp & Instagram) that eliminate manual overhead.',
+      points: ['Autonomous AI Chatbots', 'Meta Graph API Automation', 'Zero-Downtime Webhooks'],
+    },
+    {
+      id: 'custom-software',
+      title: 'Custom Software',
+      tagline: 'Tailored for Your Business Goals',
+      icon: <Code2 className="w-6 h-6 text-[#009B72]" />,
+      description: 'Bespoke enterprise tools, CRM dashboards, and cloud integrations built from scratch to match your exact operational requirements.',
+      points: ['Custom Workflow Automation', 'Secure Role-Based Portals', 'Legacy System Modernization'],
+    },
+    {
+      id: 'mobile-app-development',
+      title: 'Product Development',
+      tagline: 'From Concept to Market-Ready',
+      icon: <Smartphone className="w-6 h-6 text-[#009B72]" />,
+      description: 'Native and cross-platform mobile apps with frictionless UX, rapid onboarding, and real-time backend synchronization.',
+      points: ['iOS & Android Applications', 'Offline-First Data Storage', 'High-Retention UX Design'],
+    },
+  ];
 
   return (
-    <main className="font-sans bg-white dark:bg-[#050505] selection:bg-orange-500/30 dark:selection:bg-orange-500/30 transition-colors duration-500 overflow-hidden">
-      
-      {/* --- HERO SECTION --- */}
-      <section className="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
-        {/* Animated Background Orbs */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full pointer-events-none">
-          <div className="absolute top-[20%] left-[10%] w-72 h-72 bg-rose-400/30 dark:bg-rose-600/20 rounded-full mix-blend-multiply dark:mix-blend-lighten filter blur-[80px] opacity-70 animate-blob"></div>
-          <div className="absolute top-[30%] right-[10%] w-72 h-72 bg-orange-400/30 dark:bg-orange-500/20 rounded-full mix-blend-multiply dark:mix-blend-lighten filter blur-[80px] opacity-70 animate-blob [animation-delay:2s]"></div>
-          <div className="absolute -bottom-[10%] left-[30%] w-96 h-96 bg-violet-400/30 dark:bg-violet-600/20 rounded-full mix-blend-multiply dark:mix-blend-lighten filter blur-[100px] opacity-70 animate-blob [animation-delay:4s]"></div>
-        </div>
+    <>
+      <SEO
+        title="OmniStack — Build Faster. Scale Smarter."
+        description="We engineer high-performance web applications, custom software, and intelligent AI automations that transform ambitious ideas into market-leading products."
+        keywords="OmniStack, custom software, AI automation, web applications, SaaS development, React, digital engineering studio"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "OmniStack",
+          "url": "https://omnistack.dev"
+        }}
+      />
 
-        {/* Grid Pattern Background */}
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] dark:opacity-[0.05] pointer-events-none"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#ffffff22_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none"></div>
+      <main className="min-h-screen bg-white dark:bg-[#070B12] text-slate-900 dark:text-white transition-colors duration-300 overflow-x-hidden">
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col items-center text-center">
-          
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/50 dark:bg-white/5 border border-gray-200 dark:border-white/10 backdrop-blur-md mb-8 animate-fade-up opacity-0 shadow-sm dark:shadow-none" style={{ animationDelay: '0.1s' }}>
-            <span className="flex h-2.5 w-2.5 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-orange-500"></span>
-            </span>
-            <span className="text-xs sm:text-sm font-semibold tracking-wide text-gray-800 dark:text-gray-200">Innovating the Digital Frontier</span>
-          </div>
+        {/* ========================================================= */}
+        {/* HERO SECTION - Faithfully styled according to reference */}
+        {/* ========================================================= */}
+        <section className="relative pt-24 sm:pt-32 lg:pt-40 pb-16 lg:pb-24 overflow-hidden">
 
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter text-gray-900 dark:text-white mb-6 animate-fade-up opacity-0" style={{ animationDelay: '0.2s' }}>
-            Build <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-orange-500 to-violet-500 bg-gradient-animate">Faster.</span> <br />
-            Scale <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-500 via-orange-500 to-rose-500 bg-gradient-animate">Smarter.</span>
-          </h1>
+          {/* Subtle Ambient Emerald Backdrop Glow */}
+          <div className="absolute top-1/4 right-[12%] w-[480px] h-[480px] bg-gradient-to-tr from-[#009B72]/15 to-[#10B981]/10 rounded-full blur-3xl pointer-events-none -z-10" />
+          <div className="absolute top-1/3 left-0 w-80 h-80 bg-slate-100/50 dark:bg-emerald-950/20 rounded-full blur-3xl pointer-events-none -z-10" />
 
-          <p className="text-lg md:text-2xl text-gray-600 dark:text-gray-400 max-w-3xl mb-10 leading-relaxed animate-fade-up opacity-0 font-medium" style={{ animationDelay: '0.3s' }}>
-            We engineer high-performance web applications, custom software, and intelligent AI automations that transform ambitious ideas into market-leading products.
-          </p>
+          <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
 
-          <div className="flex flex-col sm:flex-row items-center gap-4 animate-fade-up opacity-0" style={{ animationDelay: '0.4s' }}>
-            <Link to="/contact" className="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-300 bg-gray-900 dark:bg-white dark:text-gray-950 rounded-full hover:scale-105 hover:shadow-[0_0_40px_rgba(249,115,22,0.4)] overflow-hidden">
-              <span className="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-black"></span>
-              <span className="relative flex items-center gap-2">
-                Start Your Project <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </span>
-            </Link>
-            <Link to="/work" className="inline-flex items-center justify-center px-8 py-4 font-bold text-gray-700 dark:text-white transition-all duration-300 bg-white/50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 backdrop-blur-md">
-              View Our Work
-            </Link>
-          </div>
-        </div>
-      </section>
+              {/* LEFT COLUMN: Headline, Pill, Subtitle & Buttons */}
+              <div className="lg:col-span-6 xl:col-span-6 z-10 flex flex-col items-start justify-center text-left">
 
-      {/* --- STATS BAR --- */}
-      <section className="relative z-20 border-y border-gray-200 dark:border-white/10 bg-white/50 dark:bg-[#0a0a0a]/50 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-gray-200 dark:divide-white/10 text-center">
-            <div className="animate-fade-up opacity-0" style={{ animationDelay: '0.5s' }}>
-              <div className="text-4xl font-black text-gray-900 dark:text-white mb-1">50+</div>
-              <div className="text-sm font-bold text-orange-500 uppercase tracking-wider">Projects Shipped</div>
-            </div>
-            <div className="animate-fade-up opacity-0" style={{ animationDelay: '0.6s' }}>
-              <div className="text-4xl font-black text-gray-900 dark:text-white mb-1">99%</div>
-              <div className="text-sm font-bold text-rose-500 uppercase tracking-wider">Client Retention</div>
-            </div>
-            <div className="animate-fade-up opacity-0" style={{ animationDelay: '0.7s' }}>
-              <div className="text-4xl font-black text-gray-900 dark:text-white mb-1">24/7</div>
-              <div className="text-sm font-bold text-violet-500 uppercase tracking-wider">Support Active</div>
-            </div>
-            <div className="animate-fade-up opacity-0" style={{ animationDelay: '0.8s' }}>
-              <div className="text-4xl font-black text-gray-900 dark:text-white mb-1">Top 1%</div>
-              <div className="text-sm font-bold text-orange-500 uppercase tracking-wider">Dev Experts</div>
-            </div>
-          </div>
-        </div>
-      </section>
+                {/* Pill Badge: Green dot + Innovating the Digital Frontier */}
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] dark:bg-emerald-950/50 border border-[#A7F3D0] dark:border-emerald-800/50 mb-5 sm:mb-6 shadow-2xs">
+                  <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse shrink-0" />
+                  <span className="text-xs sm:text-sm font-semibold text-[#065F46] dark:text-emerald-300">
+                    Innovating the Digital Frontier
+                  </span>
+                </div>
 
-      {/* --- SERVICES EXPERTISE --- */}
-      <section className="py-32 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-20">
-            <h2 className="text-3xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tight mb-6">
-              Engineering <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-rose-500">Excellence</span>
-            </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-400 font-medium">
-              We leverage modern technology stacks to build resilient, scalable, and high-conversion digital experiences.
-            </p>
-          </div>
+                {/* Primary Hero Headline matching reference */}
+                <h1 className="text-[2.65rem] xs:text-5xl sm:text-6xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[1.08] text-[#0B1528] dark:text-white mb-5 sm:mb-6">
+                  Build{' '}
+                  <span className="text-[#009B72] dark:text-[#10B981]">
+                    Faster.
+                  </span>
+                  <br />
+                  Scale{' '}
+                  <span className="text-[#009B72] dark:text-[#10B981]">
+                    Smarter.
+                  </span>
+                </h1>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Service 1 */}
-            <div className="group p-8 rounded-[2rem] bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-all duration-500 hover:-translate-y-2 shadow-xl dark:shadow-none hover:shadow-orange-500/20">
-              <div className="w-16 h-16 rounded-2xl bg-orange-50 dark:bg-orange-500/10 flex items-center justify-center mb-8 transition-transform group-hover:scale-110 group-hover:rotate-3 duration-500">
-                <Code2 className="w-8 h-8 text-orange-600 dark:text-orange-500" />
+                {/* Subheadline matching reference */}
+                <p className="text-sm sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 max-w-xl mb-7 sm:mb-8 leading-relaxed font-normal">
+                  We engineer high-performance web applications, custom software, and intelligent{' '}
+                  <strong className="font-semibold text-slate-900 dark:text-white">AI automations</strong>{' '}
+                  that transform ambitious ideas into market-leading products.
+                </p>
+
+                {/* Action Buttons matching reference */}
+                <div className="flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center gap-3 sm:gap-5">
+                  {/* Primary CTA: "Start Your Project ->" */}
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 sm:px-8 sm:py-4 rounded-full bg-gradient-to-r from-[#009B72] to-[#10B981] hover:from-[#058562] hover:to-[#059669] text-white font-bold text-sm sm:text-base tracking-wide shadow-[0_10px_25px_-5px_rgba(0,155,114,0.45)] hover:shadow-[0_14px_32px_-5px_rgba(0,155,114,0.6)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 group text-center"
+                  >
+                    <span>Start Your Project</span>
+                    <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-1 shrink-0" />
+                  </Link>
+
+                  {/* Secondary CTA: "View Our Work" with Play Icon */}
+                  <Link
+                    to="/work"
+                    className="inline-flex items-center justify-center gap-3 px-6 py-3.5 sm:px-7 sm:py-4 rounded-full bg-white dark:bg-slate-900/80 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-white font-bold text-sm sm:text-base border border-slate-200 dark:border-slate-700/80 shadow-2xs hover:shadow-xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 group text-center"
+                  >
+                    <span className="w-7 h-7 rounded-full bg-[#0B1528] dark:bg-white text-white dark:text-[#0B1528] flex items-center justify-center transition-transform group-hover:scale-110 shrink-0">
+                      <Play className="w-3 h-3 fill-current ml-0.5" />
+                    </span>
+                    <span>View Our Work</span>
+                  </Link>
+                </div>
+
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Web & SaaS Development</h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
-                Full-stack web applications, landing pages, and scalable SaaS platforms built with React, Node, and modern databases.
-              </p>
-              <Link to="/services" className="inline-flex items-center text-orange-600 dark:text-orange-400 font-bold group-hover:gap-2 transition-all">
-                Learn more <ChevronRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-all -ml-4 group-hover:ml-0" />
-              </Link>
-            </div>
 
-            {/* Service 2 */}
-            <div className="group p-8 rounded-[2rem] bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 hover:border-rose-500/50 dark:hover:border-rose-500/50 transition-all duration-500 hover:-translate-y-2 shadow-xl dark:shadow-none hover:shadow-rose-500/20">
-              <div className="w-16 h-16 rounded-2xl bg-rose-50 dark:bg-rose-500/10 flex items-center justify-center mb-8 transition-transform group-hover:scale-110 group-hover:rotate-3 duration-500">
-                <Bot className="w-8 h-8 text-rose-600 dark:text-rose-500" />
-              </div>
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">AI & Automations</h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
-                Intelligent chatbots, WhatsApp API integrations, and workflow automations that save hundreds of hours per week.
-              </p>
-              <Link to="/services" className="inline-flex items-center text-rose-600 dark:text-rose-400 font-bold group-hover:gap-2 transition-all">
-                Learn more <ChevronRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-all -ml-4 group-hover:ml-0" />
-              </Link>
-            </div>
+              {/* RIGHT COLUMN: Realistic Laptop Scene with Soft Emerald Disc Halo */}
+              <div className="lg:col-span-6 xl:col-span-6 relative mt-4 lg:mt-0 flex items-center justify-center overflow-hidden">
+                <div className="relative w-full max-w-lg lg:max-w-none">
 
-            {/* Service 3 */}
-            <div className="group p-8 rounded-[2rem] bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 hover:border-violet-500/50 dark:hover:border-violet-500/50 transition-all duration-500 hover:-translate-y-2 shadow-xl dark:shadow-none hover:shadow-violet-500/20">
-              <div className="w-16 h-16 rounded-2xl bg-violet-50 dark:bg-violet-500/10 flex items-center justify-center mb-8 transition-transform group-hover:scale-110 group-hover:rotate-3 duration-500">
-                <Smartphone className="w-8 h-8 text-violet-600 dark:text-violet-500" />
-              </div>
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Mobile Experiences</h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
-                High-performance iOS and Android applications designed with premium UX/UI to keep users engaged and retained.
-              </p>
-              <Link to="/services" className="inline-flex items-center text-violet-600 dark:text-violet-400 font-bold group-hover:gap-2 transition-all">
-                Learn more <ChevronRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-all -ml-4 group-hover:ml-0" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+                  {/* Distinctive Emerald Circular Backdrop Disc matching reference */}
+                  <div className="absolute -top-10 -right-6 sm:-right-8 w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full bg-[#10B981]/20 dark:bg-[#10B981]/15 filter blur-xs -z-10 pointer-events-none" />
 
-      {/* --- HOW WE WORK / PROCESS --- */}
-      <section className="py-24 relative bg-gray-50 dark:bg-[#0a0a0a] border-y border-gray-200 dark:border-white/5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row gap-16 items-center">
-            
-            <div className="lg:w-1/2">
-              <h2 className="text-3xl md:text-5xl font-black text-gray-900 dark:text-white mb-6">
-                Our Proven <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-rose-500">Methodology</span>
-              </h2>
-              <p className="text-lg text-gray-600 dark:text-gray-400 mb-10 leading-relaxed">
-                We don't just write code. We partner with you to understand your business, architect the optimal solution, and deliver a product that drives measurable growth.
-              </p>
-              <Link to="/about" className="inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-300 bg-gray-900 dark:bg-white dark:text-gray-950 rounded-full hover:scale-105">
-                Meet the Team
-              </Link>
-            </div>
-
-            <div className="lg:w-1/2 space-y-6">
-              {[
-                { step: '01', title: 'Discovery & Strategy', desc: 'Deep dive into your business goals, user needs, and technical requirements.' },
-                { step: '02', title: 'Design & Architecture', desc: 'Crafting pixel-perfect UI and scalable database/server architectures.' },
-                { step: '03', title: 'Agile Development', desc: 'Rapid sprint-based coding with complete transparency and weekly updates.' },
-                { step: '04', title: 'Launch & Scale', desc: 'Rigorous testing, smooth deployment, and ongoing optimization.' }
-              ].map((item, idx) => (
-                <div key={idx} className="flex gap-6 p-6 rounded-2xl bg-white dark:bg-[#050505] border border-gray-200 dark:border-white/5 shadow-md dark:shadow-none hover:-translate-y-1 transition-transform">
-                  <div className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-b from-orange-500 to-rose-500 pt-1">
-                    {item.step}
+                  {/* Laptop Scene Container */}
+                  <div className="relative rounded-2xl overflow-hidden shadow-2xl dark:shadow-slate-950/80 border border-slate-200/60 dark:border-slate-800/80">
+                    <img
+                      src="/images/hero-laptop.webp"
+                      alt="OmniStack Cloud Software Platform dashboard running on modern laptop workspace"
+                      width="565"
+                      height="385"
+                      fetchPriority="high"
+                      className="w-full h-auto object-cover transform hover:scale-[1.01] transition-transform duration-500"
+                    />
                   </div>
+
+                </div>
+              </div>
+
+            </div>
+
+            {/* TRUST BAR / STATS METRICS (Inline below hero matching reference) */}
+            <div className="mt-12 sm:mt-20 lg:mt-24 pt-8 sm:pt-10 border-t border-slate-200/80 dark:border-slate-800/80">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
+                {metrics.map((m, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center gap-3 sm:gap-4 py-2 sm:py-0"
+                  >
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#ECFDF5] dark:bg-emerald-950/40 border border-[#A7F3D0]/60 dark:border-emerald-800/40 flex items-center justify-center shrink-0 shadow-2xs">
+                      {React.cloneElement(m.icon, { className: "w-4 h-4 sm:w-5 sm:h-5 text-[#009B72] dark:text-[#10B981]" })}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xl sm:text-3xl font-extrabold text-[#0B1528] dark:text-white tracking-tight truncate">
+                        {m.value}
+                      </div>
+                      <div className="text-[11px] sm:text-sm font-semibold text-slate-500 dark:text-slate-400 truncate">
+                        {m.label}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        {/* ========================================================= */}
+        {/* CORE CAPABILITIES & SERVICES SHOWCASE */}
+        {/* ========================================================= */}
+        <section className="py-16 sm:py-24 lg:py-28 bg-slate-50/50 dark:bg-[#060A10]/50 border-t border-slate-200/80 dark:border-slate-800/80">
+          <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+
+            {/* Section Header */}
+            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-[#009B72] dark:text-[#10B981] mb-3">
+                <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                Comprehensive Capabilities
+              </div>
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
+                Engineered for Performance. <br className="hidden sm:inline" />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#009B72] to-[#10B981]">
+                  Architected for Scale.
+                </span>
+              </h2>
+              <p className="text-sm sm:text-lg text-slate-600 dark:text-slate-400 px-2 sm:px-0">
+                From bespoke SaaS platforms to automated WhatsApp enterprise funnels, we provide end-to-end digital engineering.
+              </p>
+            </div>
+
+            {/* Services Grid (4 Cards matching the 4 floating cards in hero) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+              {coreServices.map((svc) => (
+                <div
+                  key={svc.id}
+                  className="group relative p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#0B1528] border border-slate-200 dark:border-slate-800 hover:border-[#009B72]/50 dark:hover:border-[#10B981]/50 shadow-xs hover:shadow-xl dark:hover:shadow-emerald-950/20 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between"
+                >
                   <div>
-                    <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{item.title}</h4>
-                    <p className="text-gray-600 dark:text-gray-400">{item.desc}</p>
+                    {/* Icon container */}
+                    <div className="w-12 h-12 rounded-xl bg-[#ECFDF5] dark:bg-emerald-950/50 border border-[#A7F3D0]/70 dark:border-emerald-800/50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                      {svc.icon}
+                    </div>
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#009B72] dark:text-[#10B981] mb-1">
+                      {svc.tagline}
+                    </div>
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">
+                      {svc.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                      {svc.description}
+                    </p>
+
+                    {/* Bullet Points */}
+                    <ul className="space-y-2 mb-6">
+                      {svc.points.map((pt, i) => (
+                        <li key={i} className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#009B72] shrink-0" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Link
+                    to={`/services/${svc.id}`}
+                    className="inline-flex items-center text-sm font-bold text-[#009B72] dark:text-[#10B981] group-hover:gap-2 transition-all mt-2"
+                  >
+                    <span>Explore Capability</span>
+                    <ChevronRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1 shrink-0" />
+                  </Link>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-12 text-center">
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-[#009B72] dark:hover:text-[#10B981] transition-colors"
+              >
+                <span>View all 8 specialized service offerings</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </Link>
+            </div>
+
+          </div>
+        </section>
+
+        {/* ========================================================= */}
+        {/* FEATURED CASE STUDIES / PORTFOLIO SECTION */}
+        {/* ========================================================= */}
+        <section className="py-16 sm:py-24 lg:py-28 bg-white dark:bg-[#070B12]">
+          <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-[#009B72] dark:text-[#10B981] mb-3">
+                  Proven Track Record
+                </div>
+                <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                  Selected Work & <br className="hidden sm:inline" />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#009B72] to-[#10B981]">
+                    Client Case Studies
+                  </span>
+                </h2>
+              </div>
+              <Link
+                to="/work"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white font-bold text-sm hover:bg-[#009B72] hover:text-white dark:hover:bg-[#009B72] transition-colors self-start md:self-auto"
+              >
+                <span>Browse Full Portfolio</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </Link>
+            </div>
+
+            {/* Case Studies Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+              {projectsData.slice(0, 4).map((project) => (
+                <div
+                  key={project.id}
+                  className="group rounded-3xl bg-slate-50/70 dark:bg-[#0B1528]/70 border border-slate-200/80 dark:border-slate-800 overflow-hidden hover:border-[#009B72]/40 transition-all duration-300 hover:shadow-xl flex flex-col justify-between"
+                >
+                  <div className="p-6 sm:p-8">
+                    {/* Category & Tags */}
+                    <div className="flex flex-wrap items-center gap-2 mb-4">
+                      <span className="px-2.5 py-1 rounded-full bg-[#ECFDF5] dark:bg-emerald-950/70 text-[#065F46] dark:text-emerald-300 text-xs font-bold">
+                        {project.category}
+                      </span>
+                      {project.tags.slice(0, 2).map((t, idx) => (
+                        <span key={idx} className="px-2.5 py-1 rounded-full bg-slate-200/60 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+
+                    <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 dark:text-white mb-3 group-hover:text-[#009B72] transition-colors">
+                      {project.name}
+                    </h3>
+                    <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-6 line-clamp-3">
+                      {project.shortDescription}
+                    </p>
+
+                    {/* Preview Image with WebP support */}
+                    <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700/60 aspect-video bg-slate-200 dark:bg-slate-800">
+                      <img
+                        src={project.heroImage}
+                        alt={`${project.name} - OmniStack Case Study`}
+                        loading="lazy"
+                        className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="px-6 sm:px-8 py-4 bg-white/60 dark:bg-[#0B1528] border-t border-slate-200/60 dark:border-slate-800/80 flex items-center justify-between">
+                    <Link
+                      to={`/work/${project.id}`}
+                      className="text-sm font-bold text-[#009B72] dark:text-[#10B981] inline-flex items-center gap-1 group-hover:gap-2 transition-all"
+                    >
+                      <span>Read Full Case Study</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
+                    </Link>
+                    {project.website && (
+                      <a
+                        href={project.website}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1"
+                      >
+                        <span>Live Site</span>
+                        <ExternalLink className="w-3 h-3 shrink-0" />
+                      </a>
+                    )}
                   </div>
                 </div>
               ))}
             </div>
 
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* --- CTA SECTION --- */}
-      <section className="py-32 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 via-rose-500/10 to-violet-500/10"></div>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-2xl mb-8 animate-float">
-            <Zap className="w-10 h-10 text-orange-500" />
+        {/* ========================================================= */}
+        {/* PROVEN METHODOLOGY (Step-by-step) */}
+        {/* ========================================================= */}
+        <section className="py-16 sm:py-24 lg:py-28 bg-slate-50/60 dark:bg-[#060A10]/60 border-t border-slate-200/80 dark:border-slate-800/80">
+          <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+              <div className="lg:col-span-5">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-[#009B72] dark:text-[#10B981] mb-3">
+                  Engineering Process
+                </div>
+                <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6">
+                  How We Turn Complex Ideas Into <br className="hidden sm:inline" />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#009B72] to-[#10B981]">
+                    Flawless Reality
+                  </span>
+                </h2>
+                <p className="text-sm sm:text-lg text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                  We don’t cut corners or rely on cookie-cutter templates. Every project follows a disciplined engineering pipeline designed for transparency, agility, and uncompromising quality.
+                </p>
+                <Link
+                  to="/about"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#0B1528] dark:bg-white text-white dark:text-[#0B1528] font-bold text-sm hover:bg-[#009B72] dark:hover:bg-[#10B981] dark:hover:text-white transition-colors"
+                >
+                  <span>Meet Our Engineering Team</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </Link>
+              </div>
+
+              <div className="lg:col-span-7 space-y-4">
+                {[
+                  {
+                    step: '01',
+                    title: 'Discovery & Architecture',
+                    desc: 'We define the technical blueprint, system scope, database models, and target performance metrics before writing a single line of code.',
+                  },
+                  {
+                    step: '02',
+                    title: 'Precision UI/UX & Prototyping',
+                    desc: 'Clean, modern, human-centric design tokens and high-fidelity prototypes that streamline user journeys and maximize retention.',
+                  },
+                  {
+                    step: '03',
+                    title: 'Agile Sprint Engineering',
+                    desc: 'Modular, clean code built in rapid weekly milestones with continuous testing, automated CI/CD pipelines, and client demonstrations.',
+                  },
+                  {
+                    step: '04',
+                    title: 'Production Launch & Optimization',
+                    desc: 'Rigorous security checks, Core Web Vitals optimization, cloud deployment, and 24/7 telemetry monitoring.',
+                  },
+                ].map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-start gap-4 sm:gap-5 p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#0B1528] border border-slate-200 dark:border-slate-800 shadow-2xs hover:-translate-y-1 transition-transform"
+                  >
+                    <div className="text-xl sm:text-2xl font-black text-[#009B72] dark:text-[#10B981] font-mono shrink-0 pt-0.5">
+                      {item.step}
+                    </div>
+                    <div>
+                      <h3 className="text-base sm:text-xl font-bold text-slate-900 dark:text-white mb-1.5">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+            </div>
           </div>
-          <h2 className="text-4xl md:text-6xl font-black text-gray-900 dark:text-white tracking-tight mb-8">
-            Ready to build something <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-rose-500">extraordinary?</span>
-          </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-12">
-            Join visionary founders and companies who trust OmniStack to engineer their digital future.
-          </p>
-          <Link to="/contact" className="inline-flex items-center justify-center px-10 py-5 font-black text-lg text-white transition-all duration-300 bg-gradient-to-r from-orange-500 via-rose-500 to-violet-500 rounded-full hover:scale-105 hover:shadow-[0_0_40px_rgba(249,115,22,0.5)]">
-            Start a Conversation <ArrowRight className="ml-2 w-6 h-6" />
-          </Link>
-        </div>
-      </section>
+        </section>
 
-    </main>
+        {/* ========================================================= */}
+        {/* FINAL CONVERSION CALLOUT */}
+        {/* ========================================================= */}
+        <section className="py-20 sm:py-28 lg:py-32 relative overflow-hidden bg-gradient-to-b from-white to-slate-50 dark:from-[#070B12] dark:to-[#0B1528]">
+          <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+            <div className="max-w-4xl mx-auto text-center">
+              <div className="w-16 h-16 rounded-2xl bg-[#ECFDF5] dark:bg-emerald-950/60 border border-[#A7F3D0] dark:border-emerald-800 flex items-center justify-center mx-auto mb-8 shadow-sm">
+                <Zap className="w-8 h-8 text-[#009B72] dark:text-[#10B981]" />
+              </div>
+              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#0B1528] dark:text-white tracking-tight mb-6">
+                Ready to build something <br className="hidden sm:inline" />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#009B72] to-[#10B981]">
+                  extraordinary?
+                </span>
+              </h2>
+              <p className="text-sm sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed px-4 sm:px-0">
+                Book a strategic consultation with our technical leads. We’ll review your architecture, discuss your roadmap, and provide an actionable proposal.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Link
+                  to="/contact"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-9 py-4 rounded-full bg-gradient-to-r from-[#009B72] to-[#10B981] hover:from-[#058562] hover:to-[#059669] text-white font-bold text-base shadow-[0_12px_28px_-6px_rgba(0,155,114,0.5)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 group"
+                >
+                  <span>Start a Conversation</span>
+                  <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1 shrink-0" />
+                </Link>
+                <Link
+                  to="/work"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-white dark:bg-slate-800 text-slate-800 dark:text-white font-bold text-base border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+                >
+                  Explore Case Studies
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </>
   );
 };
 

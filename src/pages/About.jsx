@@ -1,176 +1,228 @@
-import React from 'react';
-import { Bot, Smartphone, Server, TrendingUp, ExternalLink, Sparkles } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { Bot, Smartphone, Server, TrendingUp, ExternalLink, Sparkles, CheckCircle2, Shield, Zap, ArrowRight, Code2 } from 'lucide-react';
+import SEO from '../components/SEO';
 
 const About = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   const team = [
     {
       name: "Himanshu Chaurasiya",
       role: "Full-Stack Dev & Automation Lead",
-      image: "/img/about/himanshu.jpg", 
-      icon: <Bot className="w-6 h-6 text-orange-600 dark:text-orange-500" />,
-      linkedin: "https://www.linkedin.com/in/your-profile", 
+      initials: "HC",
+      icon: <Bot className="w-5 h-5 text-[#009B72]" />,
+      linkedin: "https://www.linkedin.com/",
       responsibilities: [
-        "MERN Stack & Full-Stack Development",
-        "Advanced AI & Chatbot Integrations",
-        "WhatsApp, Instagram & Bulk Messaging",
-        "Scalable Workflow Engineering"
+        "MERN Stack & Full-Stack Architecture",
+        "Meta Graph API & WhatsApp Automations",
+        "AI Agents & Chatbot Integrations",
+        "High-Concurrency Microservices"
       ]
     },
     {
       name: "Ankit Jatav",
       role: "App Developer & UI/UX Expert",
-      image: "/img/about/ankit.jpg",
-      icon: <Smartphone className="w-6 h-6 text-rose-600 dark:text-rose-500" />,
-      linkedin: "https://www.linkedin.com/in/ankit-profile", 
+      initials: "AJ",
+      icon: <Smartphone className="w-5 h-5 text-[#009B72]" />,
+      linkedin: "https://www.linkedin.com/",
       responsibilities: [
-        "Cross-platform Mobile App Development",
-        "Premium UI/UX & Web Design",
-        "Seamless Frontend Engineering",
-        "User Journey Optimization"
+        "Cross-Platform Mobile Engineering",
+        "Design Systems & Token Architecture",
+        "Clean, Fluid Micro-Interactions",
+        "User Journey & Conversion Optimization"
       ]
     },
     {
       name: "Ankesh Deharia",
       role: "Backend & Server Architecture Lead",
-      image: "/img/about/ankesh.jpg",
-      icon: <Server className="w-6 h-6 text-violet-600 dark:text-violet-500" />,
-      linkedin: "https://www.linkedin.com/in/ankesh-profile", 
+      initials: "AD",
+      icon: <Server className="w-5 h-5 text-[#009B72]" />,
+      linkedin: "https://www.linkedin.com/",
       responsibilities: [
-        "Complex Backend Architectures",
-        "Database Design & Optimization",
-        "Server Deployment & Scaling",
-        "Security & Zero Downtime Management"
+        "Distributed Database Systems",
+        "Cloud Deployment & Zero Downtime",
+        "Security, Rate Limiting & Auth",
+        "High-Throughput API Gateways"
       ]
     },
     {
       name: "Gaurav Malviy",
       role: "Digital Marketing & Growth Lead",
-      image: "/img/about/gaurav.jpg",
-      icon: <TrendingUp className="w-6 h-6 text-orange-600 dark:text-orange-500" />,
-      linkedin: "https://www.linkedin.com/in/gaurav-profile", 
+      initials: "GM",
+      icon: <TrendingUp className="w-5 h-5 text-[#009B72]" />,
+      linkedin: "https://www.linkedin.com/",
       responsibilities: [
-        "Performance Marketing & SEO",
-        "High-quality Lead Generation",
-        "Social Media & Brand Strategy",
-        "Data-driven ROI Campaigns"
+        "Technical SEO & Core Web Vitals",
+        "High-Conversion Lead Funnels",
+        "Performance Paid Acquisition",
+        "Data-Driven Growth Analytics"
       ]
     }
   ];
 
-  return (
-    <main className="pt-32 pb-24 min-h-screen bg-white dark:bg-[#050505] transition-colors duration-500 overflow-hidden relative">
-      
-      {/* Background Orbs */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full pointer-events-none z-0">
-        <div className="absolute top-[-10%] right-[20%] w-96 h-96 bg-orange-400/20 dark:bg-orange-500/10 rounded-full mix-blend-multiply dark:mix-blend-lighten filter blur-[100px] animate-blob"></div>
-        <div className="absolute bottom-[20%] left-[10%] w-80 h-80 bg-violet-400/20 dark:bg-violet-600/10 rounded-full mix-blend-multiply dark:mix-blend-lighten filter blur-[100px] animate-blob [animation-delay:2s]"></div>
-      </div>
+  const values = [
+    {
+      title: "Engineering First",
+      desc: "We write clean, testable, maintainable code. No fragile shortcuts, unverified templates, or technical debt.",
+      icon: <Code2 className="w-5 h-5 text-[#009B72]" />
+    },
+    {
+      title: "Velocity with Precision",
+      desc: "Weekly sprints with live demonstrations so you see tangible progress every 7 days without ambiguity.",
+      icon: <Zap className="w-5 h-5 text-[#009B72]" />
+    },
+    {
+      title: "Architected for Scale",
+      desc: "From Day 1, we design databases, state systems, and server pipelines to effortlessly handle 100x traffic spikes.",
+      icon: <Server className="w-5 h-5 text-[#009B72]" />
+    },
+    {
+      title: "Full Client IP Ownership",
+      desc: "Complete source code, documentation, and cloud environment credentials belong to you upon deployment.",
+      icon: <Shield className="w-5 h-5 text-[#009B72]" />
+    }
+  ];
 
-      {/* --- ABOUT HERO SECTION --- */}
-      <section className="relative px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-24 text-center z-10">
+  return (
+    <>
+      <SEO
+        title="About OmniStack — Engineering Leads & Philosophy"
+        description="Learn about OmniStack's engineering-first philosophy, leadership team, and track record in delivering high-performance digital products."
+        keywords="About OmniStack, engineering team, software company, full-stack developers"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          "name": "About OmniStack",
+          "url": "https://omnistack.dev/about",
+          "description": "The engineering team and philosophy behind OmniStack."
+        }}
+      />
+
+      <main className="pt-36 sm:pt-40 lg:pt-44 pb-20 min-h-screen bg-white dark:bg-[#070B12] text-slate-900 dark:text-white transition-colors duration-300 relative overflow-hidden">
         
-        <div className="animate-fade-up opacity-0" style={{ animationDelay: '0.1s' }}>
-          <div className="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/10 bg-white/50 dark:bg-white/5 text-orange-600 dark:text-orange-400 text-xs font-bold tracking-wide uppercase backdrop-blur-md shadow-sm dark:shadow-none">
-            <Sparkles className="w-4 h-4" /> Who We Are
+        {/* Subtle Ambient Emerald Backdrop Glow */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-80 bg-gradient-to-b from-[#009B72]/10 via-[#10B981]/5 to-transparent blur-3xl pointer-events-none -z-10" />
+
+        {/* Hero Section */}
+        <section className="px-4 sm:px-6 lg:px-8 xl:px-12 max-w-[90rem] mx-auto mb-16 sm:mb-20 text-center">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] dark:bg-emerald-950/50 border border-[#A7F3D0] dark:border-emerald-800/50 text-[#065F46] dark:text-emerald-300 text-xs font-bold uppercase tracking-wider mb-5 shadow-2xs">
+            <Sparkles className="w-4 h-4 text-[#009B72]" /> Engineering Excellence
           </div>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-gray-900 dark:text-white tracking-tight mb-6 transition-colors duration-300">
-            The Minds Behind <br className="hidden sm:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-rose-500 to-violet-500 bg-gradient-animate">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#0B1528] dark:text-white mb-6 leading-[1.12]">
+            The Minds Behind <br className="hidden sm:inline" />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#009B72] to-[#10B981]">
               OmniStack
             </span>
           </h1>
-          <p className="text-gray-600 dark:text-gray-400 text-lg md:text-2xl max-w-3xl mx-auto font-medium leading-relaxed transition-colors duration-300">
-            We are a collective of passionate full-stack developers, app creators, designers, and growth experts. We don't just write code; we engineer scalable digital businesses.
+          <p className="text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed font-normal">
+            We are a disciplined engineering studio combining senior full-stack craftsmanship, automated systems, and modern product design to build platforms that win.
           </p>
-        </div>
-      </section>
+        </section>
 
-      {/* --- TEAM SECTION (2 CARDS PER ROW) --- */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
-          {team.map((member, index) => (
-            <div 
-              key={index} 
-              className="animate-fade-up opacity-0 relative group rounded-[2.5rem] border border-gray-200 dark:border-white/10 bg-white dark:bg-[#0a0a0a] overflow-hidden hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-all duration-500 shadow-xl dark:shadow-none hover:shadow-2xl hover:shadow-orange-500/20 dark:hover:shadow-orange-500/10 flex flex-col"
-              style={{ animationDelay: `${0.2 + (index * 0.1)}s` }}
-            >
-              {/* Profile Image Area */}
-              <div className="w-full h-[350px] sm:h-[450px] overflow-hidden bg-gray-100 dark:bg-gray-900 relative transition-colors duration-300">
-                <div className="absolute inset-0 opacity-10 dark:opacity-20 bg-[radial-gradient(#000_1px,transparent_1px)] dark:bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]"></div>
-                
-                <img 
-                  src={member.image} 
-                  alt={member.name} 
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 relative z-10 opacity-90 group-hover:opacity-100 filter group-hover:contrast-110"
-                  onError={(e) => {
-                    e.target.src = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(member.name) + '&background=050505&color=f97316&size=500';
-                  }}
-                />
-                
-                {/* Gradient Overlay */}
-                <div className="absolute bottom-0 left-0 w-full h-3/4 bg-gradient-to-t from-white via-white/80 dark:from-[#0a0a0a] dark:via-[#0a0a0a]/80 to-transparent z-20 transition-colors duration-300"></div>
+        {/* Core Values Section */}
+        <section className="px-4 sm:px-6 lg:px-8 xl:px-12 max-w-[90rem] mx-auto mb-24">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {values.map((v, i) => (
+              <div 
+                key={i}
+                className="p-6 sm:p-8 rounded-3xl bg-slate-50 dark:bg-[#0B1528] border border-slate-200/80 dark:border-slate-800 shadow-2xs hover:-translate-y-1 transition-transform"
+              >
+                <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] dark:bg-emerald-950/50 border border-[#A7F3D0]/60 dark:border-emerald-800/60 flex items-center justify-center mb-5">
+                  {v.icon}
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">{v.title}</h3>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{v.desc}</p>
               </div>
+            ))}
+          </div>
+        </section>
 
-              {/* Content Area */}
-              <div className="p-8 sm:p-12 relative z-30 -mt-24 flex-grow flex flex-col bg-transparent">
-                {/* Icons & LinkedIn Header */}
-                <div className="flex justify-between items-end mb-6">
-                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white dark:bg-[#050505] border border-gray-200 dark:border-white/10 shadow-lg dark:shadow-none transition-colors duration-300 group-hover:-translate-y-2 group-hover:rotate-3">
-                    {member.icon}
+        {/* Leadership Team Grid */}
+        <section className="px-4 sm:px-6 lg:px-8 xl:px-12 max-w-[90rem] mx-auto mb-24">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B1528] dark:text-white mb-4">
+              Core Technical Leadership
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+              Experienced architects and domain specialists personally overseeing every client deliverable.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+            {team.map((member, index) => (
+              <div
+                key={index}
+                className="group rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0B1528] overflow-hidden hover:border-[#009B72]/50 shadow-xs hover:shadow-xl dark:hover:shadow-emerald-950/20 transition-all duration-300 p-8 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#009B72] to-[#10B981] text-white flex items-center justify-center font-extrabold text-xl shadow-md shrink-0">
+                      {member.initials}
+                    </div>
+                    <div>
+                      <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white group-hover:text-[#009B72] transition-colors">
+                        {member.name}
+                      </h3>
+                      <p className="text-xs sm:text-sm font-semibold text-[#009B72] dark:text-[#10B981]">
+                        {member.role}
+                      </p>
+                    </div>
                   </div>
-                  <a 
-                    href={member.linkedin} 
-                    target="_blank" 
-                    rel="noreferrer"
-                    className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-orange-50 dark:bg-orange-500/10 border border-orange-200 dark:border-orange-500/20 text-orange-600 dark:text-orange-400 hover:bg-orange-500 hover:text-white dark:hover:bg-orange-500 dark:hover:text-white transition-all shadow-sm dark:shadow-none"
-                    aria-label={`Visit ${member.name}'s LinkedIn`}
-                  >
-                    <ExternalLink className="w-5 h-5" />
-                  </a>
+
+                  <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                    Focus Areas & Expertise:
+                  </div>
+                  <ul className="space-y-2.5 mb-8">
+                    {member.responsibilities.map((resp, i) => (
+                      <li key={i} className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                        <CheckCircle2 className="w-4 h-4 text-[#009B72] shrink-0" />
+                        <span>{resp}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <h3 className="text-2xl sm:text-4xl font-black text-gray-900 dark:text-white mb-2 transition-colors duration-300">{member.name}</h3>
-                <p className="text-sm font-bold uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-rose-500 mb-8">
-                  {member.role}
-                </p>
-
-                {/* Bullet Points for Responsibilities */}
-                <ul className="space-y-4 flex-grow">
-                  {member.responsibilities.map((task, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-gray-700 dark:text-gray-300 font-medium text-base leading-relaxed transition-colors duration-300">
-                      <span className="w-2 h-2 rounded-full bg-orange-500 shrink-0 mt-2 shadow-[0_0_10px_rgba(249,115,22,0.8)]"></span>
-                      <span>{task}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                  <span className="text-xs text-slate-400 font-medium">OmniStack Engineering</span>
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#009B72] hover:text-[#047857] transition-colors"
+                  >
+                    <span>Connect on LinkedIn</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
 
-      {/* --- MINI STATS / TRUST BANNER --- */}
-      <section className="mt-32 relative z-10 border-y border-gray-200 dark:border-white/10 bg-white/50 dark:bg-[#0a0a0a]/50 backdrop-blur-xl py-16 transition-colors duration-300">
-        <div className="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
-          <div className="animate-fade-up opacity-0" style={{ animationDelay: '0.4s' }}>
-            <h4 className="text-5xl font-black text-gray-900 dark:text-white mb-3 transition-colors duration-300">100%</h4>
-            <p className="text-sm text-orange-500 dark:text-orange-400 uppercase tracking-widest font-bold transition-colors duration-300">Client Satisfaction</p>
+        {/* Bottom CTA */}
+        <section className="px-4 sm:px-6 lg:px-8 xl:px-12 max-w-[90rem] mx-auto text-center">
+          <div className="p-10 sm:p-14 rounded-3xl bg-slate-50 dark:bg-[#0B1528] border border-slate-200 dark:border-slate-800">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0B1528] dark:text-white mb-4">
+              Want to Build With Our Team?
+            </h2>
+            <p className="text-base text-slate-600 dark:text-slate-400 mb-8 max-w-xl mx-auto">
+              Tell us about your requirements and let our senior leads architect the solution.
+            </p>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-[#009B72] to-[#10B981] text-white font-bold text-base shadow-md hover:shadow-lg transition-all"
+            >
+              <span>Get in Touch</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
-          <div className="animate-fade-up opacity-0" style={{ animationDelay: '0.5s' }}>
-            <h4 className="text-5xl font-black text-gray-900 dark:text-white mb-3 transition-colors duration-300">24/7</h4>
-            <p className="text-sm text-rose-500 dark:text-rose-400 uppercase tracking-widest font-bold transition-colors duration-300">Server Uptime</p>
-          </div>
-          <div className="animate-fade-up opacity-0" style={{ animationDelay: '0.6s' }}>
-            <h4 className="text-5xl font-black text-gray-900 dark:text-white mb-3 transition-colors duration-300">MERN</h4>
-            <p className="text-sm text-violet-500 dark:text-violet-400 uppercase tracking-widest font-bold transition-colors duration-300">Tech Stack</p>
-          </div>
-          <div className="animate-fade-up opacity-0" style={{ animationDelay: '0.7s' }}>
-            <h4 className="text-5xl font-black text-gray-900 dark:text-white mb-3 transition-colors duration-300">ROI</h4>
-            <p className="text-sm text-orange-500 dark:text-orange-400 uppercase tracking-widest font-bold transition-colors duration-300">Data-Driven Growth</p>
-          </div>
-        </div>
-      </section>
-    </main>
+        </section>
+
+      </main>
+    </>
   );
 };
 

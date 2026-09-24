@@ -4,11 +4,10 @@ import {
   Users, Smartphone, Globe, ShoppingBag, GraduationCap, Plane, Building ,CheckCircle2
 } from 'lucide-react';
 
-// Local Image Imports (Agar aapke paas inki local images hain toh aise import karein)
-import cinfyImg from '../img/project/cinfy.png';
-import clifImg from '../img/project/clif.png';
-import eimImg from '../img/project/eim.png';
-import hotelTheGalaxyImg from '../img/project/hotelthegalaxy.png';
+import cinfyImg from '../img/project/cinfy.webp';
+import clifImg from '../img/project/clif.webp';
+import eimImg from '../img/project/eim.webp';
+import hotelTheGalaxyImg from '../img/project/hotelthegalaxy.webp';
 
 export const productsData = [
   {

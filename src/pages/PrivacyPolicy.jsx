@@ -1,98 +1,99 @@
-import React from 'react';
-import { Shield, Lock, FileText, CheckCircle2 } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { ShieldCheck, Lock, Eye, ChevronRight } from 'lucide-react';
+import SEO from '../components/SEO';
 
 const PrivacyPolicy = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
-    <main className="pt-32 pb-24 min-h-screen bg-white dark:bg-[#050505] font-sans selection:bg-orange-500/30 dark:selection:bg-orange-500/30 transition-colors duration-500 relative">
-      
-      {/* Background Orbs */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full pointer-events-none z-0">
-        <div className="absolute top-[10%] left-[10%] w-[500px] h-[500px] bg-rose-400/10 dark:bg-rose-500/10 rounded-full mix-blend-multiply dark:mix-blend-lighten filter blur-[120px] animate-blob"></div>
-      </div>
+    <>
+      <SEO
+        title="Privacy Policy & Data Protection"
+        description="Learn how OmniStack protects your data, handles client confidentiality, and respects user privacy across all platforms and services."
+        keywords="OmniStack privacy policy, data protection, confidentiality"
+      />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <main className="pt-36 sm:pt-40 lg:pt-44 pb-20 min-h-screen bg-white dark:bg-[#070B12] text-slate-900 dark:text-white transition-colors duration-300 relative overflow-hidden">
         
-        {/* Header */}
-        <div className="text-center mb-16 animate-fade-up opacity-0" style={{ animationDelay: '0.1s' }}>
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-orange-50 dark:bg-orange-500/10 border border-orange-200 dark:border-orange-500/20 text-orange-500 mb-6 shadow-[0_0_30px_rgba(249,115,22,0.2)]">
-            <Lock className="w-8 h-8" />
-          </div>
-          <h1 className="text-4xl md:text-6xl font-black text-gray-900 dark:text-white tracking-tight mb-6 transition-colors duration-300">
-            Privacy Policy
-          </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-400 font-medium">
-            Last updated: {new Date().toLocaleDateString()}
-          </p>
+        {/* Subtle Ambient Emerald Backdrop Glow */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-80 bg-gradient-to-b from-[#009B72]/10 via-[#10B981]/5 to-transparent blur-3xl pointer-events-none -z-10" />
+
+        {/* Breadcrumb Navigation */}
+        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 mb-8 sm:mb-10">
+          <nav className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <Link to="/" className="hover:text-[#009B72] transition-colors">Home</Link>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+            <span className="font-semibold text-slate-900 dark:text-white">Privacy Policy</span>
+          </nav>
         </div>
 
-        {/* Content */}
-        <div className="space-y-12 animate-fade-up opacity-0" style={{ animationDelay: '0.2s' }}>
+        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+          <div className="max-w-4xl mx-auto">
           
-          <section className="p-8 md:p-12 rounded-[2.5rem] bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 shadow-xl dark:shadow-none transition-colors duration-300 hover:border-orange-500/50">
-            <h2 className="text-2xl font-black text-gray-900 dark:text-white mb-6 flex items-center gap-3">
-              <Shield className="w-6 h-6 text-orange-500" /> Introduction
-            </h2>
-            <p className="text-gray-600 dark:text-gray-400 leading-relaxed font-medium mb-4">
-              At OmniStack, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.
-            </p>
-            <p className="text-gray-600 dark:text-gray-400 leading-relaxed font-medium">
-              Please read this privacy policy carefully. If you do not agree with the terms of this privacy policy, please do not access the site.
-            </p>
-          </section>
-
-          <section className="p-8 md:p-12 rounded-[2.5rem] bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 shadow-xl dark:shadow-none transition-colors duration-300 hover:border-orange-500/50">
-            <h2 className="text-2xl font-black text-gray-900 dark:text-white mb-6">
-              Information We Collect
-            </h2>
-            <div className="space-y-4">
-              <div className="flex items-start gap-4">
-                <CheckCircle2 className="w-6 h-6 text-rose-500 shrink-0 mt-1" />
-                <div>
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-gray-200 mb-2">Personal Data</h3>
-                  <p className="text-gray-600 dark:text-gray-400 font-medium">Personally identifiable information, such as your name, shipping address, email address, and telephone number, and demographic information that you voluntarily give to us when you register or contact us.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <CheckCircle2 className="w-6 h-6 text-rose-500 shrink-0 mt-1" />
-                <div>
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-gray-200 mb-2">Derivative Data</h3>
-                  <p className="text-gray-600 dark:text-gray-400 font-medium">Information our servers automatically collect when you access the site, such as your IP address, your browser type, your operating system, your access times, and the pages you have viewed directly before and after accessing the site.</p>
-                </div>
-              </div>
+          {/* Header */}
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-[#009B72] mb-5">
+              <ShieldCheck className="w-7 h-7" />
             </div>
-          </section>
-
-          <section className="p-8 md:p-12 rounded-[2.5rem] bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 shadow-xl dark:shadow-none transition-colors duration-300 hover:border-orange-500/50">
-            <h2 className="text-2xl font-black text-gray-900 dark:text-white mb-6">
-              Use of Your Information
-            </h2>
-            <p className="text-gray-600 dark:text-gray-400 leading-relaxed font-medium mb-6">
-              Having accurate information about you permits us to provide you with a smooth, efficient, and customized experience. Specifically, we may use information collected about you via the Site to:
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0B1528] dark:text-white mb-4">
+              Privacy Policy
+            </h1>
+            <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+              Last updated: September 2026 | Compliant with Global Privacy Regulations
             </p>
-            <ul className="list-disc pl-6 space-y-3 text-gray-600 dark:text-gray-400 font-medium marker:text-orange-500">
-              <li>Create and manage your account.</li>
-              <li>Deliver targeted advertising, coupons, newsletters, and other information regarding promotions.</li>
-              <li>Email you regarding your account or order.</li>
-              <li>Fulfill and manage purchases, orders, payments, and other transactions related to the site.</li>
-              <li>Improve the efficiency and operation of the site.</li>
-            </ul>
-          </section>
+          </div>
 
-          <section className="p-8 md:p-12 rounded-[2.5rem] bg-gradient-to-br from-orange-500/10 to-rose-500/10 dark:from-orange-500/20 dark:to-rose-500/20 border border-orange-200 dark:border-orange-500/30 text-center transition-colors duration-300">
-            <h2 className="text-2xl font-black text-gray-900 dark:text-white mb-4">
-              Contact Us About Privacy
-            </h2>
-            <p className="text-gray-700 dark:text-gray-300 font-medium mb-6">
-              If you have questions or comments about this Privacy Policy, please contact us at:
-            </p>
-            <a href="mailto:privacy@omnistack.com" className="inline-flex font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-rose-500 text-xl hover:opacity-80 transition-opacity">
-              privacy@omnistack.com
-            </a>
-          </section>
+          {/* Sections */}
+          <div className="space-y-8">
+            <section className="p-8 sm:p-10 rounded-3xl bg-slate-50 dark:bg-[#0B1528] border border-slate-200 dark:border-slate-800">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-3">
+                <Eye className="w-5 h-5 text-[#009B72]" /> 1. Information Collection & Usage
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                OmniStack Technologies operates on a principle of strict data minimization. When you interact with our website or submit project proposals, we collect only the necessary information:
+              </p>
+              <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400 pl-4 list-disc">
+                <li>Contact identifiers (name, corporate email, phone/WhatsApp number).</li>
+                <li>Project specification parameters, target budget, and feature descriptions.</li>
+                <li>Aggregated telemetry data to monitor website performance and Core Web Vitals.</li>
+              </ul>
+            </section>
 
+            <section className="p-8 sm:p-10 rounded-3xl bg-slate-50 dark:bg-[#0B1528] border border-slate-200 dark:border-slate-800">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-3">
+                <Lock className="w-5 h-5 text-[#009B72]" /> 2. Confidentiality & Security
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                All client proprietary architectures, database credentials, API secrets, and roadmap documents shared with OmniStack are treated under strict professional secrecy. We employ AES-256 encryption at rest and TLS 1.3 in transit for all client data streams.
+              </p>
+            </section>
+
+            <section className="p-8 sm:p-10 rounded-3xl bg-slate-50 dark:bg-[#0B1528] border border-slate-200 dark:border-slate-800">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+                3. Third-Party Integrations
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                When building automated systems (e.g. Meta Graph API, WhatsApp Business API, AWS, Vercel), client data is handled strictly in adherence with the respective third-party service provider privacy policies and developer agreements.
+              </p>
+            </section>
+
+            <section className="p-8 sm:p-10 rounded-3xl bg-slate-50 dark:bg-[#0B1528] border border-slate-200 dark:border-slate-800">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+                4. Data Protection Officer & Rights
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                You retain the right to request access, correction, or permanent deletion of any personal or corporate information held in our records. To exercise these rights, email <a href="mailto:contact@omnistack.dev" className="text-[#009B72] font-semibold underline">contact@omnistack.dev</a>.
+              </p>
+            </section>
+          </div>
+
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </>
   );
 };
 
