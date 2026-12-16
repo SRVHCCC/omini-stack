@@ -25,7 +25,7 @@ const Footer = () => {
               </span>
             </h2>
             <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400">
-              Partner with OmniStack to build high-performance web applications, custom software, and intelligent AI automations.
+              Partner with Hiritech to build high-performance web applications, custom software, and intelligent AI automations.
             </p>
           </div>
           <Link
@@ -42,9 +42,16 @@ const Footer = () => {
           
           {/* Brand Column (4 Cols) */}
           <div className="col-span-2 md:col-span-4 lg:col-span-4 pr-0 lg:pr-6">
-            <Link to="/" className="inline-flex items-center mb-4 group cursor-pointer" aria-label="OmniStack Home">
+            <Link to="/" className="inline-flex items-center gap-2.5 mb-4 group cursor-pointer" aria-label="Hiritech Home">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#009B72] to-[#10B981] flex items-center justify-center text-white shadow-sm shadow-emerald-500/30 group-hover:scale-105 transition-transform shrink-0">
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                  <rect x="4" y="4" width="3.5" height="16" rx="1.75" fill="currentColor" />
+                  <rect x="16.5" y="4" width="3.5" height="16" rx="1.75" fill="currentColor" />
+                  <path d="M7.5 11.25L16.5 9.25V13.25L7.5 15.25V11.25Z" fill="currentColor" />
+                </svg>
+              </div>
               <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                Omni<span className="text-[#009B72] dark:text-[#10B981]">Stack.</span>
+                Hiri<span className="text-[#009B72] dark:text-[#10B981]">tech.</span>
               </span>
             </Link>
             <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6 max-w-sm">
@@ -87,7 +94,7 @@ const Footer = () => {
                 </svg>
               </a>
               <a
-                href="mailto:contact@omnistack.dev"
+                href="mailto:contact@hiritech.dev"
                 className="w-9 h-9 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-white hover:bg-[#009B72] dark:hover:bg-[#009B72] transition-colors shadow-2xs"
                 aria-label="Email Us"
               >
@@ -189,7 +196,7 @@ const Footer = () => {
         {/* Bottom Bar: Copyright and System Status */}
         <div className="pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
           <p>
-            &copy; {new Date().getFullYear()} OmniStack Technologies. All rights reserved.
+            &copy; {new Date().getFullYear()} Hiritech Technologies. All rights reserved.
           </p>
 
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 font-semibold">

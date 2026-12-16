@@ -12,8 +12,8 @@ const PrivacyPolicy = () => {
     <>
       <SEO
         title="Privacy Policy & Data Protection"
-        description="Learn how OmniStack protects your data, handles client confidentiality, and respects user privacy across all platforms and services."
-        keywords="OmniStack privacy policy, data protection, confidentiality"
+        description="Learn how Hiritech protects your data, handles client confidentiality, and respects user privacy across all platforms and services."
+        keywords="Hiritech privacy policy, data protection, confidentiality"
       />
 
       <main className="pt-36 sm:pt-40 lg:pt-44 pb-20 min-h-screen bg-white dark:bg-[#070B12] text-slate-900 dark:text-white transition-colors duration-300 relative overflow-hidden">
@@ -53,7 +53,7 @@ const PrivacyPolicy = () => {
                 <Eye className="w-5 h-5 text-[#009B72]" /> 1. Information Collection & Usage
               </h2>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                OmniStack Technologies operates on a principle of strict data minimization. When you interact with our website or submit project proposals, we collect only the necessary information:
+                Hiritech Technologies operates on a principle of strict data minimization. When you interact with our website or submit project proposals, we collect only the necessary information:
               </p>
               <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400 pl-4 list-disc">
                 <li>Contact identifiers (name, corporate email, phone/WhatsApp number).</li>
@@ -67,7 +67,7 @@ const PrivacyPolicy = () => {
                 <Lock className="w-5 h-5 text-[#009B72]" /> 2. Confidentiality & Security
               </h2>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-                All client proprietary architectures, database credentials, API secrets, and roadmap documents shared with OmniStack are treated under strict professional secrecy. We employ AES-256 encryption at rest and TLS 1.3 in transit for all client data streams.
+                All client proprietary architectures, database credentials, API secrets, and roadmap documents shared with Hiritech are treated under strict professional secrecy. We employ AES-256 encryption at rest and TLS 1.3 in transit for all client data streams.
               </p>
             </section>
 
@@ -85,7 +85,7 @@ const PrivacyPolicy = () => {
                 4. Data Protection Officer & Rights
               </h2>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-                You retain the right to request access, correction, or permanent deletion of any personal or corporate information held in our records. To exercise these rights, email <a href="mailto:contact@omnistack.dev" className="text-[#009B72] font-semibold underline">contact@omnistack.dev</a>.
+                You retain the right to request access, correction, or permanent deletion of any personal or corporate information held in our records. To exercise these rights, email <a href="mailto:contact@hiritech.dev" className="text-[#009B72] font-semibold underline">contact@hiritech.dev</a>.
               </p>
             </section>
           </div>

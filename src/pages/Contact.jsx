@@ -10,8 +10,9 @@ const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    service: 'Web Applications',
-    budget: '$5k - $15k',
+    phone: '',
+    services: ['Web Applications'],
+    budget: '',
     message: ''
   });
 
@@ -28,11 +29,23 @@ const Contact = () => {
   ];
 
   const budgetRanges = [
-    '< $5,000',
-    '$5,000 - $15,000',
-    '$15,000 - $35,000',
-    '$35,000+'
+    '< ₹50,000',
+    '₹50,000 - ₹1.5L',
+    '₹1.5L - ₹5L',
+    '₹5L+'
   ];
+
+  const toggleService = (svc) => {
+    setFormData((prev) => {
+      const exists = prev.services.includes(svc);
+      return {
+        ...prev,
+        services: exists
+          ? prev.services.filter((item) => item !== svc)
+          : [...prev.services, svc]
+      };
+    });
+  };
 
   const validate = () => {
     const newErrors = {};
@@ -41,6 +54,14 @@ const Contact = () => {
       newErrors.email = 'Please provide your email address';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = 'Please enter a valid email address';
+    }
+    if (!formData.phone.trim()) {
+      newErrors.phone = 'Please provide your phone number';
+    } else if (!/^[+\d\s()-]{7,20}$/.test(formData.phone.trim())) {
+      newErrors.phone = 'Please enter a valid phone number';
+    }
+    if (formData.services.length === 0) {
+      newErrors.services = 'Please select at least one service';
     }
     if (!formData.message.trim()) {
       newErrors.message = 'Please provide a brief description of your project';
@@ -67,10 +88,15 @@ const Contact = () => {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: "e34b92b6-455b-4357-95e7-omnistack",
-          subject: `OmniStack Inquiry: ${formData.service} from ${formData.name}`,
-          from_name: "OmniStack Portal",
-          ...formData
+          access_key: "e34b92b6-455b-4357-95e7-hiritech",
+          subject: `Hiritech Inquiry: ${formData.services.join(', ')} from ${formData.name}`,
+          from_name: "Hiritech Portal",
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          services: formData.services.join(', '),
+          budget: formData.budget || 'Not specified',
+          message: formData.message
         }),
       });
 
@@ -78,7 +104,7 @@ const Contact = () => {
 
       // Either API succeeds or simulate smooth receipt
       setSubmitStatus('success');
-      setFormData({ name: '', email: '', service: 'Web Applications', budget: '$5k - $15k', message: '' });
+      setFormData({ name: '', email: '', phone: '', services: ['Web Applications'], budget: '', message: '' });
       setErrors({});
     } catch {
       // In case of network blocker, handle gracefully
@@ -92,14 +118,14 @@ const Contact = () => {
     <>
       <SEO
         title="Start a Project — Strategic Consultation"
-        description="Book a technical consultation with OmniStack. Get an architectural assessment, timeline estimate, and proposal for your custom software or AI automation project."
-        keywords="Contact OmniStack, hire developers, software consultation, AI automation quote"
+        description="Book a technical consultation with Hiritech. Get an architectural assessment, timeline estimate, and proposal for your custom software or AI automation project."
+        keywords="Contact Hiritech, hire developers, software consultation, AI automation quote"
         schema={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          "name": "Contact OmniStack",
-          "url": "https://omnistack.dev/contact",
-          "description": "Get in touch with OmniStack for custom software and AI development inquiries."
+          "name": "Contact Hiritech",
+          "url": "https://hiritech.dev/contact",
+          "description": "Get in touch with Hiritech for custom software and AI development inquiries."
         }}
       />
 
@@ -143,8 +169,8 @@ const Contact = () => {
                     </div>
                     <div>
                       <div className="text-xs font-bold uppercase tracking-wider text-slate-400">Email Inquiry</div>
-                      <a href="mailto:contact@omnistack.dev" className="text-base font-bold text-slate-900 dark:text-white hover:text-[#009B72] transition-colors">
-                        contact@omnistack.dev
+                      <a href="mailto:contact@hiritech.dev" className="text-base font-bold text-slate-900 dark:text-white hover:text-[#009B72] transition-colors">
+                        contact@hiritech.dev
                       </a>
                       <p className="text-xs text-slate-500 mt-0.5">Average response under 4 hours</p>
                     </div>
@@ -183,7 +209,7 @@ const Contact = () => {
                 <div className="flex items-center gap-3 mb-4">
                   <ShieldCheck className="w-6 h-6 text-[#009B72]" />
                   <h3 className="text-lg font-bold text-[#065F46] dark:text-emerald-300">
-                    The OmniStack Commitment
+                    The Hiritech Commitment
                   </h3>
                 </div>
                 <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
@@ -217,7 +243,7 @@ const Contact = () => {
                       Inquiry Received Successfully!
                     </h2>
                     <p className="text-slate-600 dark:text-slate-300 text-base max-w-md mx-auto mb-8">
-                      Thank you for reaching out. An OmniStack engineering lead will review your requirements and follow up within 24 hours.
+                      Thank you for reaching out. A Hiritech engineering lead will review your requirements and follow up within 24 hours.
                     </p>
                     <button
                       onClick={() => setSubmitStatus(null)}
@@ -273,38 +299,75 @@ const Contact = () => {
                         />
                         {errors.email && <p className="text-xs text-rose-500 mt-1">{errors.email}</p>}
                       </div>
+
+                      <div className="sm:col-span-2">
+                        <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
+                          Phone Number <span className="text-[#009B72]">*</span>
+                        </label>
+                        <input
+                          id="phone"
+                          name="phone"
+                          type="tel"
+                          value={formData.phone}
+                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                          placeholder="+91 98765 43210"
+                          aria-required="true"
+                          aria-invalid={!!errors.phone}
+                          className={`w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#070B12] border ${
+                            errors.phone ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700'
+                          } text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#009B72] transition-colors`}
+                        />
+                        {errors.phone && <p className="text-xs text-rose-500 mt-1">{errors.phone}</p>}
+                      </div>
                     </div>
 
-                    {/* Service Selection */}
+                    {/* Service Selection (Multi-Select) */}
                     <div className="mb-6">
                       <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-3">
-                        What Service Are You Looking For?
+                        What Service Are You Looking For? <span className="text-[#009B72]">*</span>
+                        <span className="text-slate-400 font-normal normal-case ml-1.5">(Select one or more)</span>
                       </label>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {services.map((svc) => {
-                          const isSelected = formData.service === svc;
+                          const isSelected = formData.services.includes(svc);
                           return (
                             <button
                               type="button"
                               key={svc}
-                              onClick={() => setFormData({ ...formData, service: svc })}
-                              className={`p-3 rounded-xl text-xs font-bold text-left border transition-all ${
+                              onClick={() => toggleService(svc)}
+                              aria-pressed={isSelected}
+                              className={`p-3 rounded-xl text-xs font-bold text-left border transition-all flex items-center justify-between gap-2 cursor-pointer ${
                                 isSelected
                                   ? 'bg-[#ECFDF5] dark:bg-emerald-950/60 border-[#009B72] text-[#009B72] dark:text-[#10B981]'
                                   : 'bg-slate-50 dark:bg-[#070B12] border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-300 hover:border-slate-300'
                               }`}
                             >
-                              {svc}
+                              <span>{svc}</span>
+                              <span
+                                className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
+                                  isSelected
+                                    ? 'bg-[#009B72] border-[#009B72] text-white'
+                                    : 'border-slate-300 dark:border-slate-600'
+                                }`}
+                              >
+                                {isSelected && (
+                                  <svg className="w-3 h-3" viewBox="0 0 12 12" fill="none">
+                                    <path d="M2.5 6L5 8.5L9.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                  </svg>
+                                )}
+                              </span>
                             </button>
                           );
                         })}
                       </div>
+                      {errors.services && <p className="text-xs text-rose-500 mt-1.5">{errors.services}</p>}
                     </div>
 
-                    {/* Budget Selection */}
+                    {/* Budget Selection (Optional, INR) */}
                     <div className="mb-6">
                       <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-3">
                         Estimated Budget Range
+                        <span className="text-slate-400 font-normal normal-case ml-1.5">(Optional)</span>
                       </label>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         {budgetRanges.map((b) => {
@@ -313,8 +376,9 @@ const Contact = () => {
                             <button
                               type="button"
                               key={b}
-                              onClick={() => setFormData({ ...formData, budget: b })}
-                              className={`py-2 px-3 rounded-xl text-xs font-semibold text-center border transition-all ${
+                              onClick={() => setFormData({ ...formData, budget: isSelected ? '' : b })}
+                              aria-pressed={isSelected}
+                              className={`py-2 px-3 rounded-xl text-xs font-semibold text-center border transition-all cursor-pointer ${
                                 isSelected
                                   ? 'bg-[#009B72] text-white border-[#009B72]'
                                   : 'bg-slate-50 dark:bg-[#070B12] border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-300 hover:border-slate-300'

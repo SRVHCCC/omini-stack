@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <rect width="64" height="64" rx="16" fill="#0B1528"/>
-  <!-- Modern Geometric Stack with Emerald Accent -->
-  <path d="M32 12L48 20L32 28L16 20L32 12Z" fill="url(#emeraldGrad)"/>
-  <path d="M16 26L32 34L48 26L48 31L32 39L16 31V26Z" fill="#10B981" opacity="0.85"/>
-  <path d="M16 35L32 43L48 35L48 40L32 48L16 40V35Z" fill="#059669"/>
+  <!-- Modern Geometric H Monogram with Emerald Accent -->
+  <rect x="15" y="14" width="8.5" height="36" rx="4.25" fill="url(#emeraldGrad)"/>
+  <rect x="40.5" y="14" width="8.5" height="36" rx="4.25" fill="url(#emeraldGrad)"/>
+  <path d="M23.5 28.5L40.5 24.5V33.5L23.5 37.5V28.5Z" fill="#34D399"/>
   <!-- Dot indicator -->
-  <circle cx="50" cy="46" r="3.5" fill="#34D399"/>
+  <circle cx="52" cy="14" r="3.5" fill="#34D399"/>
   <defs>
-    <linearGradient id="emeraldGrad" x1="16" y1="12" x2="48" y2="28" gradientUnits="userSpaceOnUse">
+    <linearGradient id="emeraldGrad" x1="15" y1="14" x2="49" y2="50" gradientUnits="userSpaceOnUse">
       <stop stop-color="#34D399"/>
       <stop offset="1" stop-color="#009B72"/>
     </linearGradient>

@@ -21,7 +21,7 @@ const ServiceDetail = () => {
       <SEO
         title={`${service.title} — Digital Engineering`}
         description={service.detailedIntro || service.shortDesc}
-        keywords={`${service.title}, OmniStack services, ${service.title} agency`}
+        keywords={`${service.title}, Hiritech services, ${service.title} agency`}
         schema={{
           "@context": "https://schema.org",
           "@type": "Service",
@@ -29,8 +29,8 @@ const ServiceDetail = () => {
           "serviceType": service.title,
           "provider": {
             "@type": "Organization",
-            "name": "OmniStack",
-            "url": "https://omnistack.dev"
+            "name": "Hiritech",
+            "url": "https://hiritech.dev"
           },
           "description": service.detailedIntro,
           "offers": {
@@ -191,7 +191,7 @@ const ServiceDetail = () => {
         {service.whyChooseUs && (
           <section className="px-4 sm:px-6 lg:px-8 xl:px-12 max-w-[90rem] mx-auto mb-20 text-center">
             <div className="p-8 sm:p-10 rounded-3xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/60">
-              <h3 className="text-xl font-bold text-[#0B1528] dark:text-white mb-3">Why OmniStack for {service.title}?</h3>
+              <h3 className="text-xl font-bold text-[#0B1528] dark:text-white mb-3">Why Hiritech for {service.title}?</h3>
               <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
                 {service.whyChooseUs}
               </p>

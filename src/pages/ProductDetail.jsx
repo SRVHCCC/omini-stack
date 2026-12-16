@@ -28,11 +28,11 @@ const ProductDetail = () => {
           "name": product.name,
           "applicationCategory": product.category || "BusinessApplication",
           "description": product.fullDescription,
-          "url": `https://omnistack.dev/products/${product.id}`,
+          "url": `https://hiritech.dev/products/${product.id}`,
           "author": {
             "@type": "Organization",
-            "name": "OmniStack",
-            "url": "https://omnistack.dev"
+            "name": "Hiritech",
+            "url": "https://hiritech.dev"
           }
         }}
       />
@@ -158,7 +158,7 @@ const ProductDetail = () => {
               </div>
 
               <div className="p-8 sm:p-10 rounded-3xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/60">
-                <h3 className="text-xl font-bold text-[#0B1528] dark:text-white mb-4">The OmniStack Advantage</h3>
+                <h3 className="text-xl font-bold text-[#0B1528] dark:text-white mb-4">The Hiritech Advantage</h3>
                 <div className="p-4 rounded-2xl bg-white dark:bg-[#070B12] border border-emerald-200/80 dark:border-emerald-800/80 mb-3">
                   <div className="text-xs text-slate-400 mb-1">Before:</div>
                   <div className="text-xs sm:text-sm font-semibold text-rose-500">{product.solution.before}</div>

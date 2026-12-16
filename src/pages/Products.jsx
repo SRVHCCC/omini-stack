@@ -13,14 +13,14 @@ const Products = () => {
     <>
       <SEO
         title="Proprietary Software Products & SaaS"
-        description="Discover OmniStack's in-house software platforms, CRM ecosystems, and AI tools built to solve core business workflow bottlenecks."
-        keywords="OmniStack products, Cinfy CRM, SaaS platforms, automation software"
+        description="Discover Hiritech's in-house software platforms, CRM ecosystems, and AI tools built to solve core business workflow bottlenecks."
+        keywords="Hiritech products, Cinfy CRM, SaaS platforms, automation software"
         schema={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          "name": "OmniStack Software Products",
-          "url": "https://omnistack.dev/products",
-          "description": "Proprietary software tools and SaaS platforms created by OmniStack."
+          "name": "Hiritech Software Products",
+          "url": "https://hiritech.dev/products",
+          "description": "Proprietary software tools and SaaS platforms created by Hiritech."
         }}
       />
 

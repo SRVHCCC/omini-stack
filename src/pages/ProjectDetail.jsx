@@ -31,8 +31,8 @@ const ProjectDetail = () => {
           "description": project.shortDescription,
           "author": {
             "@type": "Organization",
-            "name": "OmniStack",
-            "url": "https://omnistack.dev"
+            "name": "Hiritech",
+            "url": "https://hiritech.dev"
           }
         }}
       />

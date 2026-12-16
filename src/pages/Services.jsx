@@ -13,17 +13,17 @@ const Services = () => {
     <>
       <SEO
         title="Engineering Services & Solutions"
-        description="Explore OmniStack's digital engineering services: WhatsApp & Instagram automation, custom web applications, mobile apps, and scalable SaaS architecture."
-        keywords="OmniStack services, web development, WhatsApp automation, Instagram automation, custom software, SaaS development"
+        description="Explore Hiritech's digital engineering services: WhatsApp & Instagram automation, custom web applications, mobile apps, and scalable SaaS architecture."
+        keywords="Hiritech services, web development, WhatsApp automation, Instagram automation, custom software, SaaS development"
         schema={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          "name": "OmniStack Services",
+          "name": "Hiritech Services",
           "itemListElement": servicesData.map((svc, index) => ({
             "@type": "ListItem",
             "position": index + 1,
             "name": svc.title,
-            "url": `https://omnistack.dev/services/${svc.id}`,
+            "url": `https://hiritech.dev/services/${svc.id}`,
             "description": svc.shortDesc,
           })),
         }}

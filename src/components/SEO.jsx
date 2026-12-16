@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-const DEFAULT_TITLE = 'OmniStack — Build Faster. Scale Smarter.';
+const DEFAULT_TITLE = 'Hiritech — Build Faster. Scale Smarter.';
 const DEFAULT_DESC = 'We engineer high-performance web applications, custom software, and intelligent AI automations that transform ambitious ideas into market-leading products.';
-const BASE_URL = 'https://omnistack.dev';
+const BASE_URL = 'https://hiritech.dev';
 
 export default function SEO({
   title,
@@ -15,7 +15,7 @@ export default function SEO({
 }) {
   const location = useLocation();
   const currentUrl = `${BASE_URL}${location.pathname}`;
-  const fullTitle = title ? `${title} | OmniStack` : DEFAULT_TITLE;
+  const fullTitle = title ? `${title} | Hiritech` : DEFAULT_TITLE;
 
   useEffect(() => {
     // 1. Title

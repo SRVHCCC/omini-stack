@@ -12,8 +12,8 @@ const Terms = () => {
     <>
       <SEO
         title="Terms of Service & Engagement"
-        description="Review OmniStack's Terms of Service governing project delivery, IP ownership, confidentiality, and platform usage."
-        keywords="OmniStack terms of service, legal terms, software agreement"
+        description="Review Hiritech's Terms of Service governing project delivery, IP ownership, confidentiality, and platform usage."
+        keywords="Hiritech terms of service, legal terms, software agreement"
       />
 
       <main className="pt-36 sm:pt-40 lg:pt-44 pb-20 min-h-screen bg-white dark:bg-[#070B12] text-slate-900 dark:text-white transition-colors duration-300 relative overflow-hidden">
@@ -53,7 +53,7 @@ const Terms = () => {
                 <FileText className="w-5 h-5 text-[#009B72]" /> 1. Scope of Engagement
               </h2>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-                OmniStack Technologies ("OmniStack", "we", "us") provides bespoke software development, SaaS engineering, artificial intelligence workflow automation, and digital advisory services. By contracting our services or utilizing our web properties, you agree to comply with these Terms of Service.
+                Hiritech Technologies ("Hiritech", "we", "us") provides bespoke software development, SaaS engineering, artificial intelligence workflow automation, and digital advisory services. By contracting our services or utilizing our web properties, you agree to comply with these Terms of Service.
               </p>
             </section>
 
@@ -81,7 +81,7 @@ const Terms = () => {
                 3. Warranties & Service Level Standards
               </h2>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                We warrant that all code authored by OmniStack adheres to modern security standards, passes agreed-upon unit tests, and operates without critical defects at the time of formal deployment. We provide a standard 30-day bug warranty period post-deployment.
+                We warrant that all code authored by Hiritech adheres to modern security standards, passes agreed-upon unit tests, and operates without critical defects at the time of formal deployment. We provide a standard 30-day bug warranty period post-deployment.
               </p>
             </section>
 
@@ -90,7 +90,7 @@ const Terms = () => {
                 4. Contact Information
               </h2>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-                If you have legal inquiries or require an executed MSA/NDA, please reach out to our legal department directly at <a href="mailto:contact@omnistack.dev" className="text-[#009B72] font-semibold underline">contact@omnistack.dev</a>.
+                If you have legal inquiries or require an executed MSA/NDA, please reach out to our legal department directly at <a href="mailto:contact@hiritech.dev" className="text-[#009B72] font-semibold underline">contact@hiritech.dev</a>.
               </p>
             </section>
           </div>

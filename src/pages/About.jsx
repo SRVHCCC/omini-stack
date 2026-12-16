@@ -14,7 +14,7 @@ const About = () => {
       role: "Full-Stack Dev & Automation Lead",
       initials: "HC",
       icon: <Bot className="w-5 h-5 text-[#009B72]" />,
-      linkedin: "https://www.linkedin.com/",
+      linkedin: "https://www.linkedin.com/in/himanshu-chaurasiya-b87432288/",
       responsibilities: [
         "MERN Stack & Full-Stack Architecture",
         "Meta Graph API & WhatsApp Automations",
@@ -27,7 +27,7 @@ const About = () => {
       role: "App Developer & UI/UX Expert",
       initials: "AJ",
       icon: <Smartphone className="w-5 h-5 text-[#009B72]" />,
-      linkedin: "https://www.linkedin.com/",
+      linkedin: "https://www.linkedin.com/in/ankit-j-48b9b8257/",
       responsibilities: [
         "Cross-Platform Mobile Engineering",
         "Design Systems & Token Architecture",
@@ -53,7 +53,7 @@ const About = () => {
       role: "Digital Marketing & Growth Lead",
       initials: "GM",
       icon: <TrendingUp className="w-5 h-5 text-[#009B72]" />,
-      linkedin: "https://www.linkedin.com/",
+      linkedin: "https://www.linkedin.com/in/gaurav-malviya-a60445230/",
       responsibilities: [
         "Technical SEO & Core Web Vitals",
         "High-Conversion Lead Funnels",
@@ -89,15 +89,15 @@ const About = () => {
   return (
     <>
       <SEO
-        title="About OmniStack — Engineering Leads & Philosophy"
-        description="Learn about OmniStack's engineering-first philosophy, leadership team, and track record in delivering high-performance digital products."
-        keywords="About OmniStack, engineering team, software company, full-stack developers"
+        title="About Hiritech — Engineering Leads & Philosophy"
+        description="Learn about Hiritech's engineering-first philosophy, leadership team, and track record in delivering high-performance digital products."
+        keywords="About Hiritech, engineering team, software company, full-stack developers"
         schema={{
           "@context": "https://schema.org",
           "@type": "AboutPage",
-          "name": "About OmniStack",
-          "url": "https://omnistack.dev/about",
-          "description": "The engineering team and philosophy behind OmniStack."
+          "name": "About Hiritech",
+          "url": "https://hiritech.dev/about",
+          "description": "The engineering team and philosophy behind Hiritech."
         }}
       />
 
@@ -114,7 +114,7 @@ const About = () => {
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#0B1528] dark:text-white mb-6 leading-[1.12]">
             The Minds Behind <br className="hidden sm:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#009B72] to-[#10B981]">
-              OmniStack
+              Hiritech
             </span>
           </h1>
           <p className="text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed font-normal">
@@ -186,7 +186,7 @@ const About = () => {
                 </div>
 
                 <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                  <span className="text-xs text-slate-400 font-medium">OmniStack Engineering</span>
+                  <span className="text-xs text-slate-400 font-medium">Hiritech Engineering</span>
                   <a
                     href={member.linkedin}
                     target="_blank"

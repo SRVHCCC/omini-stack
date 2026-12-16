@@ -49,11 +49,11 @@ export default function SearchModal({ isOpen, onClose }) {
   // Aggregate searchable items
   const allItems = [
     // Static Pages
-    { id: 'p-home', title: 'Home Page', category: 'Pages', path: '/', icon: <FileText className="w-4 h-4 text-emerald-500" />, desc: 'OmniStack main landing and engineering overview' },
+    { id: 'p-home', title: 'Home Page', category: 'Pages', path: '/', icon: <FileText className="w-4 h-4 text-emerald-500" />, desc: 'Hiritech main landing and engineering overview' },
     { id: 'p-services', title: 'Services & Capabilities', category: 'Pages', path: '/services', icon: <Layers className="w-4 h-4 text-emerald-500" />, desc: 'Explore all digital engineering and automation services' },
     { id: 'p-work', title: 'Our Work & Case Studies', category: 'Pages', path: '/work', icon: <Briefcase className="w-4 h-4 text-emerald-500" />, desc: 'Selected client projects and technical outcomes' },
     { id: 'p-products', title: 'Software Products', category: 'Pages', path: '/products', icon: <Box className="w-4 h-4 text-emerald-500" />, desc: 'SaaS platforms and in-house proprietary software' },
-    { id: 'p-about', title: 'About OmniStack', category: 'Pages', path: '/about', icon: <FileText className="w-4 h-4 text-emerald-500" />, desc: 'Our engineering team, philosophy and mission' },
+    { id: 'p-about', title: 'About Hiritech', category: 'Pages', path: '/about', icon: <FileText className="w-4 h-4 text-emerald-500" />, desc: 'Our engineering team, philosophy and mission' },
     { id: 'p-contact', title: 'Contact & Hire Us', category: 'Pages', path: '/contact', icon: <Sparkles className="w-4 h-4 text-emerald-500" />, desc: 'Start a project, request a proposal or consultation' },
     
     // Services
@@ -129,7 +129,7 @@ export default function SearchModal({ isOpen, onClose }) {
       <div 
         role="dialog"
         aria-modal="true"
-        aria-label="Search OmniStack"
+        aria-label="Search Hiritech"
         className="relative w-full max-w-2xl bg-white dark:bg-[#0B1528] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden z-10 transition-all transform scale-100"
       >
         {/* Search Bar Input */}
@@ -217,7 +217,7 @@ export default function SearchModal({ isOpen, onClose }) {
             <span>Use <kbd className="px-1 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">↑</kbd> <kbd className="px-1 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">↓</kbd> to navigate</span>
             <span><kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">↵</kbd> to select</span>
           </div>
-          <span className="font-medium text-emerald-600 dark:text-emerald-400">OmniStack Command</span>
+          <span className="font-medium text-emerald-600 dark:text-emerald-400">Hiritech Command</span>
         </div>
       </div>
     </div>

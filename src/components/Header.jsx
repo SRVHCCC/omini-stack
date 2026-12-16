@@ -126,18 +126,20 @@ const Header = () => {
               <Link
                 to="/"
                 className="flex items-center gap-2 cursor-pointer"
-                aria-label="OmniStack Home"
+                aria-label="Hiritech Home"
               >
-                {/* Connected Stack Node Icon */}
+                {/* Hiritech Geometric H Icon */}
                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-tr from-[#009B72] to-[#10B981] flex items-center justify-center text-white shadow-sm shadow-emerald-500/30 group-hover:scale-105 transition-transform shrink-0">
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24">
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none">
+                    <rect x="4" y="4" width="3.5" height="16" rx="1.75" fill="currentColor" />
+                    <rect x="16.5" y="4" width="3.5" height="16" rx="1.75" fill="currentColor" />
+                    <path d="M7.5 11.25L16.5 9.25V13.25L7.5 15.25V11.25Z" fill="currentColor" />
                   </svg>
                 </div>
 
                 {/* Brand Name */}
                 <span className="text-lg sm:text-2xl font-extrabold tracking-tight text-white transition-colors duration-200">
-                  Omni<span className="text-[#10B981]">Stack.</span>
+                  Hiri<span className="text-[#10B981]">tech.</span>
                 </span>
               </Link>
             </div>
@@ -348,7 +350,7 @@ const Header = () => {
                       }}
                       onFocus={() => setIsSearchOpen(true)}
                       placeholder="Search Here..."
-                      aria-label="Search OmniStack platforms and services"
+                      aria-label="Search Hiritech platforms and services"
                       className="w-full text-xs sm:text-[13px] font-medium text-slate-800 placeholder-slate-400 bg-transparent outline-none border-none"
                     />
 
@@ -498,7 +500,7 @@ const Header = () => {
                   { name: 'Services & Capabilities', path: '/services', icon: <Layers className="w-4 h-4 text-[#10B981]" /> },
                   { name: 'Work & Case Studies', path: '/work', icon: <Briefcase className="w-4 h-4 text-[#10B981]" /> },
                   { name: 'Proprietary Products', path: '/products', icon: <Box className="w-4 h-4 text-[#10B981]" /> },
-                  { name: 'About OmniStack', path: '/about', icon: <Sparkles className="w-4 h-4 text-[#10B981]" /> },
+                  { name: 'About Hiritech', path: '/about', icon: <Sparkles className="w-4 h-4 text-[#10B981]" /> },
                   { name: 'Contact & Consultation', path: '/contact', icon: <MessageSquare className="w-4 h-4 text-[#10B981]" /> },
                 ].map((item) => (
                   <Link
@@ -526,11 +528,11 @@ const Header = () => {
                 </div>
 
                 <a
-                  href="mailto:contact@omnistack.dev"
+                  href="mailto:contact@hiritech.dev"
                   className="flex items-center gap-3 text-xs text-slate-300 hover:text-[#10B981] transition-colors"
                 >
                   <Mail className="w-4 h-4 text-[#10B981]" />
-                  <span>contact@omnistack.dev</span>
+                  <span>contact@hiritech.dev</span>
                 </a>
 
                 <a

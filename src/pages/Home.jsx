@@ -74,14 +74,14 @@ const Home = () => {
   return (
     <>
       <SEO
-        title="OmniStack — Build Faster. Scale Smarter."
+        title="Hiritech — Build Faster. Scale Smarter."
         description="We engineer high-performance web applications, custom software, and intelligent AI automations that transform ambitious ideas into market-leading products."
-        keywords="OmniStack, custom software, AI automation, web applications, SaaS development, React, digital engineering studio"
+        keywords="Hiritech, custom software, AI automation, web applications, SaaS development, React, digital engineering studio"
         schema={{
           "@context": "https://schema.org",
           "@type": "WebSite",
-          "name": "OmniStack",
-          "url": "https://omnistack.dev"
+          "name": "Hiritech",
+          "url": "https://hiritech.dev"
         }}
       />
 
@@ -166,7 +166,7 @@ const Home = () => {
                   <div className="relative rounded-2xl overflow-hidden shadow-2xl dark:shadow-slate-950/80 border border-slate-200/60 dark:border-slate-800/80">
                     <img
                       src="/images/hero-laptop.webp"
-                      alt="OmniStack Cloud Software Platform dashboard running on modern laptop workspace"
+                      alt="Hiritech Cloud Software Platform dashboard running on modern laptop workspace"
                       width="565"
                       height="385"
                       fetchPriority="high"
@@ -344,7 +344,7 @@ const Home = () => {
                     <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700/60 aspect-video bg-slate-200 dark:bg-slate-800">
                       <img
                         src={project.heroImage}
-                        alt={`${project.name} - OmniStack Case Study`}
+                        alt={`${project.name} - Hiritech Case Study`}
                         loading="lazy"
                         className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                       />

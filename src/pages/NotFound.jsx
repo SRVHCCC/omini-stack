@@ -8,7 +8,7 @@ const NotFound = () => {
     <>
       <SEO
         title="Page Not Found"
-        description="The page you were looking for does not exist on OmniStack."
+        description="The page you were looking for does not exist on Hiritech."
       />
       <main className="min-h-[75vh] flex items-center justify-center px-4 pt-36 sm:pt-40 pb-20 text-center relative overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-72 bg-gradient-to-b from-[#009B72]/10 via-[#10B981]/5 to-transparent blur-3xl pointer-events-none -z-10" />

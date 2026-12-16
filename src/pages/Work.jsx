@@ -26,13 +26,13 @@ const Work = () => {
     <>
       <SEO
         title="Our Work & Case Studies"
-        description="Explore OmniStack's portfolio of custom software, AI automation platforms, and full-stack web applications delivering tangible business growth."
-        keywords="OmniStack portfolio, software case studies, CLIF.AI, EIM, Cinfy, web development portfolio"
+        description="Explore Hiritech's portfolio of custom software, AI automation platforms, and full-stack web applications delivering tangible business growth."
+        keywords="Hiritech portfolio, software case studies, CLIF.AI, EIM, Cinfy, web development portfolio"
         schema={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          "name": "OmniStack Portfolio & Case Studies",
-          "url": "https://omnistack.dev/work",
+          "name": "Hiritech Portfolio & Case Studies",
+          "url": "https://hiritech.dev/work",
           "description": "Selected software development and AI automation client projects."
         }}
       />
@@ -150,7 +150,7 @@ const Work = () => {
               Have an Ambitious Project in Mind?
             </h2>
             <p className="text-base text-slate-600 dark:text-slate-400 mb-8 max-w-xl mx-auto">
-              Let’s explore how OmniStack can bring your idea to life with precision engineering and high-velocity delivery.
+              Let’s explore how Hiritech can bring your idea to life with precision engineering and high-velocity delivery.
             </p>
             <Link
               to="/contact"
